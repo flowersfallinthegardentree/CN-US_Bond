@@ -17,9 +17,13 @@
   .top h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.3px}
   .top .sub{font-size:12px;color:var(--muted)}
   .spacer{flex:1}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;
+       font-size:13px;cursor:pointer;color:var(--text)}
+  .btn:hover{background:#f2f3f5}
   .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
   .seg button{border:0;background:transparent;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
   .seg button.on{background:#efe7f3;color:var(--accent);font-weight:600}
+  .seg.dim{opacity:.45;pointer-events:none}
   .status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .dot{width:7px;height:7px;border-radius:50%;background:#2f9e44}
   .dot.err{background:#e03131}
@@ -32,8 +36,9 @@
   .card h2{font-size:12px;color:var(--muted);margin:0 0 10px;font-weight:600;letter-spacing:.6px}
   .kv{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:13px}
   .kv .k{color:var(--muted)}
-  .kv .v{font-variant-numeric:tabular-nums;font-weight:600}
-  .cn{color:var(--red)} .us{color:var(--blue)} .sp{color:var(--accent)}
+  .kv .v{font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px}
+  .c2{color:#e8590c} .c5{color:#7b2d8e} .c10{color:#c0392b} .c30{color:#1f6feb}
+  .cn{color:#c0392b} .us{color:#1f6feb} .sp{color:#7b2d8e}
   .crosslist{max-height:230px;overflow:auto;margin:-4px -4px 0}
   .cross{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;
           cursor:pointer;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -49,10 +54,11 @@
 <div class="top">
   <div>
     <h1>中美国债收益率对比（2/5/10/30年）</h1>
-    <div class="sub" id="sub">到期收益率(单位：%) ｜ 中国=中债 · 美国=美联储 ｜ 红圈：中美利差倒挂最深点</div>
+    <div class="sub" id="sub">中美利差（中国−美国）2/5/10/30年对比 ｜ 红圈：各年期倒挂最深点</div>
   </div>
   <div class="spacer"></div>
-  <div class="seg" id="tenor">
+  <button class="btn" id="mode" title="切换显示模式">模式：利差对比</button>
+  <div class="seg dim" id="tenor">
     <button data-t="2">2年</button>
     <button data-t="5">5年</button>
     <button data-t="10" class="on">10年</button>
@@ -77,25 +83,19 @@
   </div>
   <aside>
     <div class="card">
-      <h2>最新</h2>
-      <div class="kv"><span class="k">日期（中/美）</span><span class="v" id="mDate">–</span></div>
-      <div class="kv"><span class="k">中国国债</span><span class="v cn" id="mCn">–</span></div>
-      <div class="kv"><span class="k">美国国债</span><span class="v us" id="mUs">–</span></div>
-      <div class="kv"><span class="k">中美利差</span><span class="v sp" id="mSp">–</span></div>
-      <div class="kv"><span class="k">期限利差 10-2</span><span class="v" id="mSlope">–</span></div>
+      <h2 id="latestTitle">最新</h2>
+      <div id="latestBox"></div>
     </div>
     <div class="card">
       <h2>倒挂区间（共 <span id="nInv">0</span> 段）</h2>
       <div class="crosslist" id="invlist"></div>
     </div>
     <div class="card">
-      <h2>历史极值</h2>
-      <div class="kv"><span class="k">中国最高/最低</span><span class="v cn" id="mCnEx">–</span></div>
-      <div class="kv"><span class="k">美国最高/最低</span><span class="v us" id="mUsEx">–</span></div>
-      <div class="kv"><span class="k">利差最高/最低</span><span class="v sp" id="mSpEx">–</span></div>
+      <h2 id="exTitle">历史极值</h2>
+      <div id="exBox"></div>
     </div>
     <div class="card foot">
-      <b>相似指标</b>：中美利差（本图，中国−美国）· 期限利差10Y−2Y（曲线陡峭度）· 美国2s10s倒挂（衰退领先信号）· 股债性价比ERP = 1/市盈率 − 10Y国债收益率 · 中美利差与人民币汇率联动。<br>
+      <b>相似指标</b>：各年期中美利差（本图）· 期限利差10Y−2Y（曲线陡峭度）· 美国2s10s倒挂（衰退领先信号）· 股债性价比ERP = 1/市盈率 − 10Y国债收益率 · 中美利差与人民币汇率联动。<br>
       <span id="foot"></span>
     </div>
   </aside>
